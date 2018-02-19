@@ -1,0 +1,121 @@
+## Prerequisites
+
+### Environment
+Make sure you have the following software installed:
+ - Android SDK greater or equal to API v23 (Android 6.0) installed.
+ - Java 8
+
+
+Verifying the Android API version, e.g.:
+```bash
+$ ls -al <PATH_TO_YOUR_ANDROID_SKD>/platforms
+drwxrwx---+ 1 user 0 Feb  7 11:04 ./
+drwxrwx---+ 1 user 0 Nov 13 12:27 ../
+drwx------+ 1 user 0 Sep  5 09:08 android-23/
+drwx------+ 1 user 0 Sep 12 12:51 android-24/
+drwxrwx---+ 1 user 0 Jun  7  2017 android-25/
+drwx------+ 1 user 0 Aug 21 15:51 android-26/
+drwx------+ 1 user 0 Feb  7 11:04 android-27/
+```
+
+Verifying the Java version, e.g.:
+```bash
+$ java -version
+java version "1.8.0_151"
+Java(TM) SE Runtime Environment (build 1.8.0_151-b12)
+Java HotSpot(TM) 64-Bit Server VM (build 25.151-b12, mixed mode)
+```
+
+Verify the project compiles without errors:
+```bash
+$ ./gradlew clean assembleRelease --refresh-dependencies --stacktrace
+...
+BUILD SUCCESSFUL in 1m 29s
+```
+
+## Getting Started
+
+### API Credentials
+Copy the `application.properties.template` file to `application.properties` and provide your own
+credentials. Please keep in mind that storing credentials in plaintext is a security risk and
+should not be done in an application used in production. This application uses this approach for
+demonstration purposes and for the sake of simplicity. You are responsible for securely storing api
+credentials.
+
+### Demo Application
+If your backend server runs in demonstration mode, it will create an "application entity" for
+demonstration purposes at startup. When you use the credentials of this demo application, the
+server will create at least one access certificate associated to a demo vehicle for every newly
+registered device.
+
+## Usage
+
+The Access SDK handles most of the networking/bluetooth + certificate management.
+Most important concepts to keep in mind:
+- The SDK must be initialized before usage. You can use its functionality only after
+the initializing phase has ended successfully.
+- On first startup a key pair is generated and registered with your backend server.
+- If your backend runs in demonstration mode, a newly registered device will immediately get
+an example access certificate for a demo vehicle.
+- All information is lost if your application is uninstalled. Reinstalling will start from scratch.
+
+Depending on the implementation you may need additional libraries in your classpath to
+successfully compile the source or use all features. You can always contact devs if you need
+further information.
+
+### Initializing
+Initializing the SDK will create a key pair and register the new device with the backend server which issues a device certificate on success.
+
+```java
+ AccessApiContext accessApiContext = AccessApiContext.builder()
+     .baseUrl("https://www.example.com")
+     .apiKey("${myAmvApiKey}")
+     .appId("${myAmvAppId}")
+     .build();
+
+AmvAccessSdk.create(this, accessApiContext).initialize()
+    .subscribe(success -> {
+        log.info("Successfully initialized Access SDK");
+    }, error -> {
+        log.error("Error while initializing Access SDK", error);
+    });
+```
+
+### Device Certificate
+```java
+sdk.certificateManager().getDeviceCertificate()
+    .subscribe(deviceCertificate-> {
+        log.info("Found Device Certificate with serial {}", deviceCertificate.getDeviceSerial());
+    }, error -> {
+        log.error("Error while getting Device Certificate", error);
+    });
+```
+
+### Access Certificates
+```java
+sdk.certificateManager().getAccessCertificates()
+    .toList()
+    .subscribe(accessCertificates-> {
+        log.info("Found {} Access Certificates", accessCertificates.size());
+    }, error -> {
+        log.error("Error while getting Access Certificates", error);
+    });
+```
+
+#### Download Access Certificates
+```java
+sdk.certificateManager().refreshAccessCertificates()
+    .toList()
+    .subscribe(accessCertificates-> {
+        log.info("Downloaded {} Access Certificates", accessCertificates.size());
+    }, error -> {
+        log.error("Error while getting Access Certificates", error);
+    });
+```
+
+#### Revoke Access Certificates
+Because clients cannot create Access Certificates directly, revoking them by client is currently also not supported. If an Access Certificate should be revoked, it must be done by a backend service who authorizes the request.
+
+
+### Bluetooth Communication
+// todo
