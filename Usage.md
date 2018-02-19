@@ -67,11 +67,11 @@ further information.
 Initializing the SDK will create a key pair and register the new device with the backend server which issues a device certificate on success.
 
 ```java
- AccessApiContext accessApiContext = AccessApiContext.builder()
-     .baseUrl("https://www.example.com")
-     .apiKey("${myAmvApiKey}")
-     .appId("${myAmvAppId}")
-     .build();
+AccessApiContext accessApiContext = AccessApiContext.builder()
+    .baseUrl("https://www.example.com")
+    .apiKey("${myAmvApiKey}")
+    .appId("${myAmvAppId}")
+    .build();
 
 AmvAccessSdk.create(this, accessApiContext).initialize()
     .subscribe(success -> {
@@ -82,6 +82,7 @@ AmvAccessSdk.create(this, accessApiContext).initialize()
 ```
 
 ### Device Certificate
+
 ```java
 sdk.certificateManager().getDeviceCertificate()
     .subscribe(deviceCertificate-> {
@@ -92,6 +93,7 @@ sdk.certificateManager().getDeviceCertificate()
 ```
 
 ### Access Certificates
+
 ```java
 sdk.certificateManager().getAccessCertificates()
     .toList()
@@ -103,6 +105,7 @@ sdk.certificateManager().getAccessCertificates()
 ```
 
 #### Download Access Certificates
+
 ```java
 sdk.certificateManager().refreshAccessCertificates()
     .toList()
