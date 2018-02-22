@@ -117,7 +117,7 @@ sdk.certificateManager().refreshAccessCertificates()
 ```
 
 #### Revoke Access Certificates
-Because clients cannot create Access Certificates directly, revoking them by client is currently also not supported. If an Access Certificate should be revoked, it must be done by a backend service who authorizes the request.
+Because clients cannot create Access Certificates directly, revoking them by client is currently also not supported. If an Access Certificate should be revoked, it must be done by a backend service which authorizes the request.
 
 
 ### Bluetooth Communication
