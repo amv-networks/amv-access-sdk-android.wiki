@@ -97,7 +97,7 @@ sdk.certificateManager().getDeviceCertificate()
 ```java
 sdk.certificateManager().getAccessCertificates()
     .toList()
-    .subscribe(accessCertificates-> {
+    .subscribe(accessCertificates -> {
         int count = accessCertificates.size();
         Log.i("", "Found " + count + " Access Certificates");
     }, error -> {
@@ -110,7 +110,7 @@ sdk.certificateManager().getAccessCertificates()
 ```java
 sdk.certificateManager().refreshAccessCertificates()
     .toList()
-    .subscribe(accessCertificates-> {
+    .subscribe(accessCertificates -> {
         int count = accessCertificates.size();
         Log.i("", "Downloaded " + count + " Access Certificates");
     }, error -> {
