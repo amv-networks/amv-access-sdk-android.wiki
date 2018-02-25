@@ -4,7 +4,7 @@ The repository [amv-access-sdk-android-reference-app](https://github.com/amv-net
 contains a working example app and demo implementation which uses `amv-hm-access-sdk`. It can be used
 to get started quickly with your own app.
 
-We expect additional demo applications to be released in the near future.
+We expect additional demo applications to be released in the future.
 
 ### Connect to device and unlock doors
 The following example assume that at least one valid access certificate is present.
