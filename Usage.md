@@ -64,8 +64,7 @@ successfully compile the source or use all features. You can always contact devs
 further information.
 
 ### Initializing
-Initializing the SDK will create a key pair and register the new device with the backend server which issues a device certificate on success.
-
+Initializing the SDK will create a key pair and register the new device with the backend server which issues a device certificate on success. Make sure you have a working internet connection when initializing for the first time.
 ```java
 AccessApiContext accessApiContext = AccessApiContext.builder()
     .baseUrl("https://www.example.com")
