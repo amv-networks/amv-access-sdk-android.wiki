@@ -84,7 +84,7 @@ AmvAccessSdk.create(this, accessApiContext).initialize()
 #### Device Certificate
 
 ```java
-sdk.certificateManager().getDeviceCertificate()
+accessSdk.certificateManager().getDeviceCertificate()
     .subscribe(deviceCertificate -> {
         String deviceSerial = deviceCertificate.getDeviceSerial();
         Log.i("", "Found Device Certificate with serial " + deviceSerial);
@@ -96,7 +96,7 @@ sdk.certificateManager().getDeviceCertificate()
 #### Access Certificates
 
 ```java
-sdk.certificateManager().getAccessCertificates()
+accessSdk.certificateManager().getAccessCertificates()
     .toList()
     .subscribe(accessCertificates -> {
         int count = accessCertificates.size();
@@ -109,7 +109,7 @@ sdk.certificateManager().getAccessCertificates()
 ##### Download Access Certificates
 
 ```java
-sdk.certificateManager().refreshAccessCertificates()
+accessSdk.certificateManager().refreshAccessCertificates()
     .toList()
     .subscribe(accessCertificates -> {
         int count = accessCertificates.size();
