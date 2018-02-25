@@ -137,13 +137,13 @@ Log.d("", "Start observing bluetooth connection state");
 communicationManager.observeConnectionState()
     .map(ConnectionStateChangeEvent::getCurrentState)
     .subscribe(currentState -> {
-        if (currentState.isAuthenticated()) {
-            Log.d("", "Connection has been authenticated, ready to send commands");
-            communicationManager.sendCommand(/*...*/);
+        if (currentState.isDisconnected()) {
+            Log.d("", "Connection has been lost");
         } else if (currentState.isConnected()) {
             Log.d("", "Connection has been established, waiting for authentication.");
-        } else if (currentState.isDisconnected()) {
-            Log.d("", "Connection has been lost");
+        } else if (currentState.isAuthenticated()) {
+            Log.d("", "Connection has been authenticated, ready to send commands");
+            communicationManager.sendCommand(/*...*/);
         }
     });
 ```
