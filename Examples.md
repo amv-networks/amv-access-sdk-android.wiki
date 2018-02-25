@@ -51,14 +51,14 @@ communicationManager.observeVehicleState()
             Log.d("", "Send unlock doors command");
             communicationManager.sendCommand(commandFactory.sendVehicleStatus());
     	} else {
-        communicationManager.terminate()
-            .doOnNext(success -> Log.d("", "terminate() yielded: " + success))
-            .doOnError(e -> Log.e("", "Error while terminate()", e))
-            .doOnComplete(() -> {
-            	Log.i("", "terminate() completed");
-            	countDownLatch.countDown();
-            })
-            .subscribe();
+            communicationManager.terminate()
+                .doOnNext(success -> Log.d("", "terminate() yielded: " + success))
+                .doOnError(e -> Log.e("", "Error while terminate()", e))
+                .doOnComplete(() -> {
+                    Log.i("", "terminate() completed");
+            	    countDownLatch.countDown();
+                })
+                .subscribe();
     	}
     });
 
