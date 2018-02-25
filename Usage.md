@@ -186,9 +186,9 @@ CommandFactory commandFactory = accessSdk.commandFactory();
 ```
 
 Currently, the following commands are supported:
-- `lockDoors()`: A command for locking the doors on a vehicle.
-- `unlockDoors()`: A command for unlocking the doors on a vehicle.
-- `sendVehicleStatus()`: A command representing the request to send the current vehicle state.
+- `lockDoors`: A command for locking the doors on a vehicle.
+- `unlockDoors`: A command for unlocking the doors on a vehicle.
+- `sendVehicleStatus`: A command representing the request to send the current vehicle state.
 - `disconnect`: A command for closing the bluetooth connection on the module side
 
 Most of the time it is desired to immediately retrieve the vehicle state after a connection has been authenticated:
