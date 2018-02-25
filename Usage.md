@@ -177,5 +177,29 @@ communicationManager.terminate()
 	.subscribe();
 ```
 
+#### Commands
+Create commands via [CommandFactory](https://github.com/amv-networks/amv-access-sdk-android/blob/develop/amv-access-sdk-spi/src/main/java/org/amv/access/sdk/spi/communication/CommandFactory.java) and send them to a device via `communicationManager.sendCommand(/*...*/);`. Commands can only be sent on an authenticated connection. 
 
+```java
+Log.d("", "Create CommandFactory");
+CommandFactory commandFactory = accessSdk.commandFactory();
+```
 
+Currently, the following commands are supported:
+- `lockDoors()`: A command for locking the doors on a vehicle.
+- `unlockDoors()`: A command for unlocking the doors on a vehicle.
+- `sendVehicleStatus()`: A command representing the request to send the current vehicle state.
+- `disconnect`: A command for closing the bluetooth connection on the module side
+
+Most of the time it is desired to immediately retrieve the vehicle state after a connection has been authenticated:
+```java
+Log.d("", "Start observing bluetooth connection state");
+communicationManager.observeConnectionState()
+    .map(ConnectionStateChangeEvent::getCurrentState)
+    .subscribe(currentState -> {
+        if (currentState.isAuthenticated()) {
+            Log.d("", "Connection has been authenticated, asking for vehicle state);
+            communicationManager.sendCommand(commandFactory.sendVehicleStatus());
+        }
+    });
+```
