@@ -3,6 +3,7 @@
 * [Usage][usage]
   * [Initialize][usage_init]
   * [Certificates][usage_certs]
+  * [Bluetooth Communication][usage_bluetooth]
 * [Examples][examples]
 ### Develop
 * [Build][build]
@@ -11,5 +12,6 @@
 [usage]: https://github.com/amv-networks/amv-access-sdk-android/wiki/usage
 [usage_init]: https://github.com/amv-networks/amv-access-sdk-android/wiki/usage#usage
 [usage_certs]: https://github.com/amv-networks/amv-access-sdk-android/wiki/usage#certificates
+[usage_bluetooth]: https://github.com/amv-networks/amv-access-sdk-android/wiki/usage#bluetooth-communication
 [examples]: https://github.com/amv-networks/amv-access-sdk-android/wiki/examples
 [build]: https://github.com/amv-networks/amv-access-sdk-android/wiki/build
