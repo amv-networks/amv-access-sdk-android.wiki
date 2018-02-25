@@ -80,7 +80,8 @@ AmvAccessSdk.create(this, accessApiContext).initialize()
     });
 ```
 
-### Device Certificate
+### Certificates
+#### Device Certificate
 
 ```java
 sdk.certificateManager().getDeviceCertificate()
@@ -92,7 +93,7 @@ sdk.certificateManager().getDeviceCertificate()
     });
 ```
 
-### Access Certificates
+#### Access Certificates
 
 ```java
 sdk.certificateManager().getAccessCertificates()
@@ -105,7 +106,7 @@ sdk.certificateManager().getAccessCertificates()
     });
 ```
 
-#### Download Access Certificates
+##### Download Access Certificates
 
 ```java
 sdk.certificateManager().refreshAccessCertificates()
@@ -118,7 +119,7 @@ sdk.certificateManager().refreshAccessCertificates()
     });
 ```
 
-#### Revoke Access Certificates
+##### Revoke Access Certificates
 Because clients cannot create Access Certificates directly, revoking them by client is currently also not supported. If an Access Certificate should be revoked, it must be done by a backend service which authorizes the request.
 
 
