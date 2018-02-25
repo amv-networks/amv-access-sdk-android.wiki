@@ -66,14 +66,14 @@ Log.d("", "Start observing bluetooth connection state");
 communicationManager.observeConnectionState()
     .map(ConnectionStateChangeEvent::getCurrentState)
     .subscribe(currentState -> {
-    	if (currentState.isAuthenticated()) {
+    	if (currentState.isDisconnected()) {
+            Log.d("", "Connection has been lost");
+    	} else if (currentState.isConnected()) {
+            Log.d("", "Connection has been established");
+    	} else if (currentState.isAuthenticated()) {
             Log.d("", "Connection has been authenticated");
             Log.d("", "Asking for vehicle state to be transmitted");
             communicationManager.sendCommand(commandFactory.sendVehicleStatus());
-    	} else if (currentState.isConnected()) {
-            Log.d("", "Connection has been established");
-    	} else if (currentState.isDisconnected()) {
-            Log.d("", "Connection has been lost");
     	}
     });
 
