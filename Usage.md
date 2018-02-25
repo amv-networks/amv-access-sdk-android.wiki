@@ -121,4 +121,44 @@ Because clients cannot create Access Certificates directly, revoking them by cli
 
 
 ### Bluetooth Communication
-// todo
+All bluetooth communication is done via `BluetoothCommunicationManager`:
+```java
+BluetoothCommunicationManager communicationManager = accessSdk
+    .bluetoothCommunicationManagerFactory()
+    .createCommunicationManager();
+```
+
+Before commands can be sent to a device a connection must be established.
+Only after the connection is authenticated the device can be interacted with.
+```java
+Log.d("", "Start observing bluetooth connection state");
+communicationManager.observeConnectionState()
+    .map(ConnectionStateChangeEvent::getCurrentState)
+    .subscribe(currentState -> {
+        if (currentState.isAuthenticated()) {
+             Log.d("", "Connection has been authenticated, ready to send commands");
+             communicationManager.sendCommand(/*...*/);
+        } else if (currentState.isConnected()) {
+            Log.d("", "Connection has been established, waiting for authentication.");
+        } else if (currentState.isDisconnected()) {
+            Log.d("", "Connection has been lost");
+        }
+    });
+```
+
+After everything is set up a connection can be established with a valid access certificate:
+```java
+AccessCertificatePair accessCertificatePair = accessSdk.certificateManager().getAccessCertificates()
+    .filter(certPair -> certPair.getDeviceAccessCertificate().isValidNow())
+    .filter(certPair -> certPair.getVehicleAccessCertificate().isValidNow())
+    .firstOrError()
+    .blockingGet();
+
+communicationManager.startConnecting(accessCertificatePair)
+    .subscribe(success -> {
+        Log.i("", "Start connecting...");
+    });
+```
+
+
+
