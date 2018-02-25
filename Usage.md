@@ -163,5 +163,18 @@ communicationManager.startConnecting(accessCertificatePair)
     });
 ```
 
+Always make sure to termine the connection after it is not needed anymore.
+This is to ensure the connection is closed and a new device is able to establish a connection.
+```java
+communicationManager.terminate()
+	.doOnNext(success -> Log.d("", "terminate() yielded: " + success))
+	.doOnError(e -> Log.e("", "Error while terminate()", e))
+	.doOnComplete(() -> {
+		Log.i("", "terminate() completed");
+		countDownLatch.countDown();
+	})
+	.subscribe();
+```
+
 
 
