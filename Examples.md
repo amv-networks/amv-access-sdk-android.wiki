@@ -77,7 +77,8 @@ communicationManager.observeConnectionState()
     	}
     });
 
-AccessCertificatePair accessCertificatePair = accessSdk.certificateManager().getAccessCertificates()
+AccessCertificatePair accessCertificatePair = accessSdk.certificateManager()
+    .getAccessCertificates()
     .filter(certPair -> certPair.getDeviceAccessCertificate().isValidNow())
     .filter(certPair -> certPair.getVehicleAccessCertificate().isValidNow())
     .firstOrError()
