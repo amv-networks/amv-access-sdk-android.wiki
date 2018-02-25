@@ -75,9 +75,9 @@ AccessApiContext accessApiContext = AccessApiContext.builder()
 
 AmvAccessSdk.create(this, accessApiContext).initialize()
     .subscribe(success -> {
-        log.info("Successfully initialized Access SDK");
+        Log.i("", "Successfully initialized Access SDK");
     }, error -> {
-        log.error("Error while initializing Access SDK", error);
+        Log.e("", "Error while initializing Access SDK", error);
     });
 ```
 
@@ -85,10 +85,11 @@ AmvAccessSdk.create(this, accessApiContext).initialize()
 
 ```java
 sdk.certificateManager().getDeviceCertificate()
-    .subscribe(deviceCertificate-> {
-        log.info("Found Device Certificate with serial {}", deviceCertificate.getDeviceSerial());
+    .subscribe(deviceCertificate -> {
+        String deviceSerial = deviceCertificate.getDeviceSerial();
+        Log.i("", "Found Device Certificate with serial " + deviceSerial);
     }, error -> {
-        log.error("Error while getting Device Certificate", error);
+        Log.e("", "Error while getting Device Certificate", error);
     });
 ```
 
@@ -98,9 +99,10 @@ sdk.certificateManager().getDeviceCertificate()
 sdk.certificateManager().getAccessCertificates()
     .toList()
     .subscribe(accessCertificates-> {
-        log.info("Found {} Access Certificates", accessCertificates.size());
+        int count = accessCertificates.size();
+        Log.i("", "Found " + count + " Access Certificates");
     }, error -> {
-        log.error("Error while getting Access Certificates", error);
+        Log.e("", "Error while getting Access Certificates", error);
     });
 ```
 
@@ -110,9 +112,10 @@ sdk.certificateManager().getAccessCertificates()
 sdk.certificateManager().refreshAccessCertificates()
     .toList()
     .subscribe(accessCertificates-> {
-        log.info("Downloaded {} Access Certificates", accessCertificates.size());
+        int count = accessCertificates.size();
+        Log.i("", "Downloaded " + count + " Access Certificates");
     }, error -> {
-        log.error("Error while getting Access Certificates", error);
+        Log.e("", "Error while getting Access Certificates", error);
     });
 ```
 
@@ -136,8 +139,8 @@ communicationManager.observeConnectionState()
     .map(ConnectionStateChangeEvent::getCurrentState)
     .subscribe(currentState -> {
         if (currentState.isAuthenticated()) {
-             Log.d("", "Connection has been authenticated, ready to send commands");
-             communicationManager.sendCommand(/*...*/);
+            Log.d("", "Connection has been authenticated, ready to send commands");
+            communicationManager.sendCommand(/*...*/);
         } else if (currentState.isConnected()) {
             Log.d("", "Connection has been established, waiting for authentication.");
         } else if (currentState.isDisconnected()) {
