@@ -148,7 +148,8 @@ communicationManager.observeConnectionState()
 
 After everything is set up a connection can be established with a valid access certificate:
 ```java
-AccessCertificatePair accessCertificatePair = accessSdk.certificateManager().getAccessCertificates()
+AccessCertificatePair accessCertificatePair = accessSdk.certificateManager()
+    .getAccessCertificates()
     .filter(certPair -> certPair.getDeviceAccessCertificate().isValidNow())
     .filter(certPair -> certPair.getVehicleAccessCertificate().isValidNow())
     .firstOrError()
