@@ -49,7 +49,7 @@ communicationManager.observeVehicleState()
 
     	if (doorLocksState.isLocked()) {
             Log.d("", "Send unlock doors command");
-            communicationManager.sendCommand(commandFactory.sendVehicleStatus());
+            communicationManager.sendCommand(commandFactory.unlockDoors());
     	} else {
             communicationManager.terminate()
                 .doOnNext(success -> Log.d("", "terminate() yielded: " + success))
