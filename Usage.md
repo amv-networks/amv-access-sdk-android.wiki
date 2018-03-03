@@ -64,7 +64,7 @@ successfully compile the source or use all features. You can always contact devs
 further information.
 
 ### Initializing
-Initializing the SDK will create a key pair and register the new device with the backend server which issues a device certificate on success. Make sure you have a working internet connection when initializing for the first time.
+The defualt initialization process will create a key pair and register the new device with the backend server which issues a device certificate on success. Make sure you have a working internet connection when initializing for the first time.
 ```java
 AccessApiContext accessApiContext = AccessApiContext.builder()
     .baseUrl("https://www.example.com")
@@ -79,6 +79,11 @@ AmvAccessSdk.create(this, accessApiContext).initialize()
         Log.e("", "Error while initializing Access SDK", error);
     });
 ```
+
+#### Initialize with existing identity
+// todo
+
+
 
 ### Certificates
 #### Device Certificate
@@ -124,6 +129,7 @@ Because clients cannot create Access Certificates directly, revoking them by cli
 
 
 ### Bluetooth Communication
+
 All bluetooth communication is done via `BluetoothCommunicationManager`:
 ```java
 BluetoothCommunicationManager communicationManager = accessSdk
@@ -176,6 +182,12 @@ communicationManager.terminate()
 	})
 	.subscribe();
 ```
+
+
+
+![Bluetooth Connect Flow](https://raw.githubusercontent.com/amv-networks/amv-access-sdk-android/develop/docs/assets/btle_example_flow_btle_connect.png)
+
+
 
 #### Commands
 Create commands via [CommandFactory](https://github.com/amv-networks/amv-access-sdk-android/blob/develop/amv-access-sdk-spi/src/main/java/org/amv/access/sdk/spi/communication/CommandFactory.java) and send them to a device via `communicationManager.sendCommand(/*...*/);`. Commands can only be sent on an authenticated connection. 
