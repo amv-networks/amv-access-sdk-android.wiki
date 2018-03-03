@@ -213,7 +213,7 @@ communicationManager.observeConnectionState()
             Log.d("", "Connection has been authenticated, asking for vehicle state);
             communicationManager.sendCommand(commandFactory.sendVehicleStatus())
                 .subscribe(next -> {
-                    Log.d(TAG, "Command successfully sent.");
+                    Log.d("", "Command successfully sent.");
                 });
         }
     });
