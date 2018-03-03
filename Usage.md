@@ -199,7 +199,10 @@ communicationManager.observeConnectionState()
     .subscribe(currentState -> {
         if (currentState.isAuthenticated()) {
             Log.d("", "Connection has been authenticated, asking for vehicle state);
-            communicationManager.sendCommand(commandFactory.sendVehicleStatus());
+            communicationManager.sendCommand(commandFactory.sendVehicleStatus())
+                .subscribe(next -> {
+                    Log.d(TAG, "Command successfully sent.");
+                });
         }
     });
 ```
