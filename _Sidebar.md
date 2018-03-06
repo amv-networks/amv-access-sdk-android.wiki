@@ -2,7 +2,7 @@
 * [Install][install]
 * [Usage][usage]
   * [Initialize][usage_init]
-  * [Identity][useage_identity]
+  * [Identity][usage_identity]
   * [Certificates][usage_certs]
   * [Bluetooth Communication][usage_btle]
     * [Commands][usage_btle_commands]
