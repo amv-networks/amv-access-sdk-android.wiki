@@ -48,6 +48,9 @@ demonstration purposes at startup. When you use the credentials of this demo app
 server will create at least one access certificate associated to a demo vehicle for every newly
 registered device.
 
+The demo application can easily be used to play around and get started quickly.
+However, you are advised _not_ to use the demo application when building a prototype or integrating your service.
+
 ## Usage
 
 The Access SDK handles most of the networking/bluetooth + certificate management.
