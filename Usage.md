@@ -179,7 +179,6 @@ communicationManager.terminate()
 	.doOnError(e -> Log.e("", "Error while terminate()", e))
 	.doOnComplete(() -> {
 		Log.i("", "terminate() completed");
-		countDownLatch.countDown();
 	})
 	.subscribe();
 ```
