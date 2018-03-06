@@ -83,7 +83,8 @@ AmvAccessSdk.create(this, accessApiContext).initialize()
 #### Initialize with existing identity
 // todo
 
-
+### Identiity
+// todo
 
 ### Certificates
 #### Device Certificate
