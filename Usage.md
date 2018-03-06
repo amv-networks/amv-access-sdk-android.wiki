@@ -203,7 +203,7 @@ Currently, the following commands are supported:
 - `sendVehicleStatus`: A command representing the request to send the current vehicle state.
 - `disconnect`: A command for closing the bluetooth connection on the module side
 ```java
-// ... wait connection to be authorized
+// ... wait for connection to be authorized
 Log.d("", "sending 'unlock door' command ...");
 communicationManager.sendCommand(commandFactory.unlockDoors())
     .subscribe(next -> {
