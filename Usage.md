@@ -69,14 +69,17 @@ further information.
 ### Initializing
 The defualt initialization process will create a key pair and register the new device with the backend server which issues a device certificate on success. Make sure you have a working internet connection when initializing for the first time.
 ```java
-AccessApiContext accessApiContext = AccessApiContext.builder()
-    .baseUrl("https://www.example.com")
-    .apiKey("${myAmvApiKey}")
-    .appId("${myAmvAppId}")
+AccessSdkOptions accessSdkOptions = AccessSdkOptionsImpl.builder()
+    .accessApiContext(AccessApiContext.builder()
+            .baseUrl("https://www.example.com")
+            .apiKey("${myAmvApiKey}")
+            .appId("${myAmvAppId}")
+        .build())
     .build();
 
-AmvAccessSdk.create(this, accessApiContext).initialize()
-    .subscribe(success -> {
+AccessSdk accessSdk = AmvAccessSdk.create(appContext, accessSdkOptions)
+	.initialize()
+    .subscribe(sdk-> {
         Log.i("", "Successfully initialized Access SDK");
     }, error -> {
         Log.e("", "Error while initializing Access SDK", error);
