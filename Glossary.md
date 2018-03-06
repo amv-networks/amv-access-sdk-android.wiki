@@ -4,7 +4,7 @@ An **app id** is a series of bytes (usually displayed as hex string) uniquely id
 ### device serial number
 A **device serial number** is a series of bytes (usually displayed as hex string) uniquely identifying an installed application on a device.
 ### device certificate
-A **device certificate** is a series of bytes (usually displayed as hex string) issued by a certificate authority which grants a device access to certain operations. The certificate includes the device serial number, the public key of the device, the issuer name and a signature signed by the issuer.
+A **device certificate** is a series of bytes (usually displayed as hex string) issued by a certificate authority which grants a device access to certain operations. The certificate includes the device serial number, the public key of the device, the issuer name and a signature. It is signed by an authorized issuer.
 ### access certificate pair
 An **access certificate pair** is a pair of access certificates. These pairs usually consists of a **device** access certificate and a **vehicle** access certificate. These certificates are needed to establish a communication between two bluetooth devices.
 ### key pair
