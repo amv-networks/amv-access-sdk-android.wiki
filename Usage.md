@@ -67,7 +67,7 @@ successfully compile the source or use all features. You can always contact devs
 further information.
 
 ### Initializing
-The defualt initialization process will create a key pair and register the new device with the backend server which issues a device certificate on success. Make sure you have a working internet connection when initializing for the first time.
+The default initialization process will create a key pair and register the new device with the backend server which issues a device certificate on success. Make sure you have a working internet connection when initializing for the first time.
 ```java
 AccessSdkOptions accessSdkOptions = AccessSdkOptionsImpl.builder()
     .accessApiContext(AccessApiContext.builder()
@@ -78,19 +78,56 @@ AccessSdkOptions accessSdkOptions = AccessSdkOptionsImpl.builder()
     .build();
 
 AccessSdk accessSdk = AmvAccessSdk.create(appContext, accessSdkOptions)
-	.initialize()
-    .subscribe(sdk-> {
-        Log.i("", "Successfully initialized Access SDK");
+    .initialize()
+    .subscribe(sdk -> {
+        Log.i("", "Successfully initialized Access SDK for the first time");
     }, error -> {
         Log.e("", "Error while initializing Access SDK", error);
     });
 ```
 
 #### Initialize with existing identity
-// todo
+After a first successful initialization process you are able to export the generated `Identity` via the `IdentityManager` (see below). This information can be used to initialize the SDK with an existing identity.
+
+```java
+AccessSdkOptions accessSdkOptions = AccessSdkOptionsImpl.builder()
+    .accessApiContext(MY_API_CONTEXT)
+    .identity(IdentityImpl.builder()
+        .deviceSerial(MY_DEVICE_SERIAL)
+        .keys(MY_KEY_PAIR)
+        .build())
+    .build();
+
+AccessSdk accessSdk = AmvAccessSdk.create(appContext, accessSdkOptions)
+    .initialize()
+    .subscribe(sdk -> {
+        Log.i("", "Successfully initialized Access SDK with existing identity");
+    }, error -> {
+        Log.e("", "Error while initializing Access SDK", error);
+    });
+```
+
+If the provided `Identity` differs from the previously used one, all local information will be erased before the actual initialize process.
 
 ### Identity
-// todo
+After the initialize process ended successfully you can use the `IdentityManager` to retrieve the generated `Identity` object. An `Identity` currently consists of a Device Serial Number and a Key Pair. This information is enough to identify a device and therefore to retrieve all Access Certificates.
+
+#### IdentityManager
+```java
+AccessSdkOptions accessSdkOptions = /*...*/
+
+IdentityManager identityManager = AmvAccessSdk.create(appContext, accessSdkOptions)
+    .initialize()
+    .map(AccessSdk::identityManager)
+    .blockingFirst();
+```
+
+The `IdentityManager` has a method called `findIdentity` with which you can export the identity.
+```java
+Identity identity = identityManager
+    .findIdentity()
+    .blockingFirst();
+```
 
 ### Certificates
 #### Device Certificate
