@@ -121,7 +121,7 @@ IdentityManager identityManager = AmvAccessSdk.create(appContext, accessSdkOptio
     .map(AccessSdk::identityManager)
     .blockingFirst();
 ```
-
+#### Export Identity
 The `IdentityManager` has a method called `findIdentity` with which you can export the identity.
 ```java
 Identity identity = identityManager
@@ -132,6 +132,29 @@ String serialNumberHex = identity.getDeviceSerial().getSerialNumberHex();
 String publicKeyHex = identity.getKeys().getPublicKeyHex();
 String privateKeyHex = identity.getKeys().getPrivateKeyHex();
 ```
+
+#### Import Identity
+```java
+Identity myIdentity = IdentityImpl.builder()
+    .deviceSerial(SerialNumberImpl.builder()
+        .serialNumber(BaseEncoding.base16().decode("${myDeviceSerialHex"))
+        .build())
+    .keys(KeysImpl.builder()
+        .privateKey(BaseEncoding.base16().decode("${myPrivateKeyHex}"))
+        .publicKey(BaseEncoding.base16().decode("${myPublicKeyHex}"))
+        .build())
+    .build();
+
+AccessSdkOptions accessSdkOptions = AccessSdkOptionsImpl.builder()
+    .accessApiContext(MY_API_CONTEXT)
+    .identity(myIdentity)
+    .build();
+
+AccessSdk accessSdk = AmvAccessSdk.create(appContext, accessSdkOptions)
+    .initialize()
+    .blockingFirst();
+```
+
 
 ### Certificates
 #### CertificateManager
