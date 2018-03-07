@@ -127,6 +127,10 @@ The `IdentityManager` has a method called `findIdentity` with which you can expo
 Identity identity = identityManager
     .findIdentity()
     .blockingFirst();
+
+String serialNumberHex = identity.getDeviceSerial().getSerialNumberHex();
+String publicKeyHex = identity.getKeys().getPublicKeyHex();
+String privateKeyHex = identity.getKeys().getPrivateKeyHex();
 ```
 
 ### Certificates
