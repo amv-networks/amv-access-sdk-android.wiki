@@ -107,7 +107,7 @@ AccessSdk accessSdk = AmvAccessSdk.create(appContext, accessSdkOptions)
     });
 ```
 
-If the provided `Identity` differs from the previously used one, all local information will be erased before the actual initialize process.
+If the provided `Identity` differs from the previously used one, all local information will be erased before the actual initialize process. If the `Identity` matches the one stored locally, no internet connection is needed. Otherwise, a working internet connection is needed to refetch an existing Device Certificate.
 
 ### Identity
 After the initialize process ended successfully you can use the `IdentityManager` to retrieve the generated `Identity` object. An `Identity` currently consists of a Device Serial Number and a Key Pair. This information is enough to identify a device and therefore to retrieve all Access Certificates.
@@ -130,12 +130,22 @@ Identity identity = identityManager
 ```
 
 ### Certificates
-#### Device Certificate
+#### CertificateManager
 
 ```java
-accessSdk.certificateManager().getDeviceCertificate()
+AccessSdkOptions accessSdkOptions = /*...*/
+
+CertificateManager certificateManager = AmvAccessSdk.create(appContext, accessSdkOptions)
+    .initialize()
+    .map(AccessSdk::certificateManager)
+    .blockingFirst();
+```
+#### Device Certificate
+A Device Certifificate is issued or fetched in the initialization process and grants permission to download Access Certificates.
+```java
+certificateManager.getDeviceCertificate()
     .subscribe(deviceCertificate -> {
-        String deviceSerial = deviceCertificate.getDeviceSerial();
+        String deviceSerial = deviceCertificate.getDeviceSerial().getSerialNumberHex();
         Log.i("", "Found Device Certificate with serial " + deviceSerial);
     }, error -> {
         Log.e("", "Error while getting Device Certificate", error);
@@ -143,9 +153,9 @@ accessSdk.certificateManager().getDeviceCertificate()
 ```
 
 #### Access Certificates
-
+Access Certificates are needed to be able to connect to and communicate with an other device.
 ```java
-accessSdk.certificateManager().getAccessCertificates()
+certificateManager.getAccessCertificates()
     .toList()
     .subscribe(accessCertificates -> {
         int count = accessCertificates.size();
@@ -158,7 +168,7 @@ accessSdk.certificateManager().getAccessCertificates()
 ##### Download Access Certificates
 
 ```java
-accessSdk.certificateManager().refreshAccessCertificates()
+certificateManager.refreshAccessCertificates()
     .toList()
     .subscribe(accessCertificates -> {
         int count = accessCertificates.size();
@@ -170,7 +180,6 @@ accessSdk.certificateManager().refreshAccessCertificates()
 
 ##### Revoke Access Certificates
 Because clients cannot create Access Certificates directly, revoking them by client is currently also not supported. If an Access Certificate should be revoked, it must be done by a backend service which authorizes the request.
-
 
 ### Bluetooth Communication
 
