@@ -135,13 +135,15 @@ String privateKeyHex = identity.getKeys().getPrivateKeyHex();
 
 #### Import Identity
 ```java
+BaseEncoding base16 = BaseEncoding.base16().lowerCase();
+
 Identity myIdentity = IdentityImpl.builder()
     .deviceSerial(SerialNumberImpl.builder()
-        .serialNumber(BaseEncoding.base16().decode("${myDeviceSerialHex"))
+        .serialNumber(base16.decode("${myDeviceSerialHex"))
         .build())
     .keys(KeysImpl.builder()
-        .privateKey(BaseEncoding.base16().decode("${myPrivateKeyHex}"))
-        .publicKey(BaseEncoding.base16().decode("${myPublicKeyHex}"))
+        .privateKey(base16.decode("${myPrivateKeyHex}"))
+        .publicKey(base16.decode("${myPublicKeyHex}"))
         .build())
     .build();
 
