@@ -55,6 +55,7 @@ However, you are advised _not_ to use the demo application when building a proto
 
 The Access SDK handles most of the networking/bluetooth + certificate management.
 Most important concepts to keep in mind:
+- Make sure there is only one instance of `AccessSdk` created in your application.
 - The SDK must be initialized before usage. You can use its functionality only after
 the initializing phase has ended successfully.
 - On first startup a key pair is generated and registered with your backend server.
