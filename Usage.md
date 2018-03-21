@@ -61,7 +61,7 @@ the initializing phase has ended successfully.
 - On first startup a key pair is generated and registered with your backend server.
 - If your backend runs in demonstration mode and you connect with the demo application, a newly registered device will immediately get an example access certificate for a demo vehicle.
 - There can only be a single active `CommunicationManager` instance.
-- All information is lost if your application is uninstalled. Reinstalling will start from scratch.
+- Unless you save a users identity, all information is lost if your application is uninstalled. Reinstalling will start from scratch.
 
 Depending on the implementation you may need additional libraries in your classpath to
 successfully compile the source or use all features. You can always contact devs if you need
