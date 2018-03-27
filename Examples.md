@@ -7,7 +7,7 @@ to get started quickly with your own app.
 We expect additional demo applications to be released in the future.
 
 ### Connect to device and unlock doors
-The following example assume that at least one valid access certificate is present.
+The following example should roughly outline the communication setup and show how to send commands. It assumes that at least one valid access certificate is present.
 These lines of code will:
 - connect to a device with an access certificate
 - wait till connection is authenticated
