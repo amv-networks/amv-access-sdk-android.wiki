@@ -73,7 +73,7 @@ communicationManager.observeConnectionState()
     	} else if (currentState.isAuthenticated()) {
             Log.d("", "Connection has been authenticated");
             Log.d("", "Asking for vehicle state to be transmitted");
-            communicationManager.sendCommand(commandFactory.sendVehicleStatus());
+            communicationManager.sendCommand(commandFactory.sendVehicleStatus()).subscribe();
     	}
     });
 
