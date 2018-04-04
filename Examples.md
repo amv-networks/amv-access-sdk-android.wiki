@@ -49,7 +49,10 @@ communicationManager.observeVehicleState()
 
     	if (doorLocksState.isLocked()) {
             Log.d("", "Send unlock doors command");
-            communicationManager.sendCommand(commandFactory.unlockDoors());
+            communicationManager.sendCommand(commandFactory.unlockDoors())
+                .subscribe(success -> {
+    	            Log.i("", "Command 'UNLOCK_DOORS' sent.");
+                });
     	} else {
             communicationManager.terminate()
                 .doOnNext(success -> Log.d("", "terminate() yielded: " + success))
@@ -69,7 +72,10 @@ communicationManager.observeConnectionState()
     	if (currentState.isAuthenticated()) {
             Log.d("", "Connection has been authenticated");
             Log.d("", "Asking for vehicle state to be transmitted");
-            communicationManager.sendCommand(commandFactory.sendVehicleStatus()).subscribe();
+            communicationManager.sendCommand(commandFactory.sendVehicleStatus())
+                .subscribe(success -> {
+    	            Log.i("", "Command 'SEND_VEHICLE_STATE' sent.");
+                });
     	} else if (currentState.isConnected()) {
             Log.d("", "Connection has been established");
     	} else if (currentState.isDisconnected()) {
