@@ -292,7 +292,7 @@ communicationManager.sendCommand(commandFactory.unlockDoors())
         Log.d("", "'unlock doors' command successfully sent.");
     });
 ```
-Sending commands must be done in a sequential manner. Please wait until any previous query is finished before sending further commands.
+Sending commands must be done in a sequential manner. Please wait until any previous query is finished before sending further commands. When a command completed successfully, the module will respond with a **vehicle state**. Make sure to subscribe to vehicle state updates via `observeVehicleState`.
 
 Most of the time it is desired to immediately retrieve the vehicle state after a connection has been authenticated:
 ```java
