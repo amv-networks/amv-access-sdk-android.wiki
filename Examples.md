@@ -44,6 +44,7 @@ communicationManager.observeVehicleState()
     .map(VehicleState::getDoorLockState)
     .filter(Optional::isPresent)
     .map(Optional::get)
+    .delay(333, TimeUnit.MILLISECONDS)
     .subscribe(doorLocksState -> {
     	Log.d("", "Got door locks state: locked=" + doorLocksState.isLocked());
 
